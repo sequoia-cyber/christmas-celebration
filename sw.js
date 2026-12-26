@@ -2,9 +2,11 @@ const CACHE_NAME = 'noel-christmas-v1';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './manifest.webmanifest',
+  './assets/styles.css',
+  './assets/app.js',
   './assets/icon.svg',
   './assets/og.svg',
+  './manifest.webmanifest',
   './robots.txt',
   './sitemap.xml'
 ];

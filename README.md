@@ -17,6 +17,7 @@ Live site: <https://sequoia-cyber.github.io/christmas-celebration/>
 - Gift modal with focus trap, Escape close and focus restoration
 - Keyboard-accessible controls, visible focus states and reduced-motion support
 - Semantic HTML, Open Graph/Twitter metadata, JSON-LD, sitemap and robots file
+- External CSS/JS assets for better caching and CI validation
 - Service worker for repeat-visit offline caching
 - GitHub Actions CI and GitHub Pages deployment workflow
 - No build step and no runtime JavaScript framework dependencies
@@ -37,7 +38,7 @@ The service worker requires HTTP(S); opening `index.html` directly still works, 
 python3 scripts/check_site.py
 ```
 
-The check validates required files, basic HTML structure, metadata markers, inline JavaScript syntax, `sw.js` syntax and the web manifest JSON.
+The check validates required files, basic HTML structure, metadata markers, JavaScript syntax, `sw.js` syntax and the web manifest JSON.
 
 ## Deploy to GitHub Pages
 
@@ -57,8 +58,10 @@ If automatic enablement is unavailable in repository settings:
 │   ├── ci.yml
 │   └── deploy-pages.yml
 ├── assets/
+│   ├── app.js
 │   ├── icon.svg
-│   └── og.svg
+│   ├── og.svg
+│   └── styles.css
 ├── scripts/
 │   └── check_site.py
 ├── .nojekyll

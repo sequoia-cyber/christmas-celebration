@@ -26,6 +26,8 @@ REQUIRED_FILES = [
     ".nojekyll",
     "assets/icon.svg",
     "assets/og.svg",
+    "assets/styles.css",
+    "assets/app.js",
 ]
 VOID_ELEMENTS = {
     "area", "base", "br", "col", "embed", "hr", "img", "input", "link",
@@ -125,6 +127,10 @@ def main() -> int:
     sw_path = ROOT / "sw.js"
     if sw_path.exists():
         errors.extend(run_node_check(sw_path.read_text(encoding="utf-8"), "sw.js"))
+
+    app_path = ROOT / "assets/app.js"
+    if app_path.exists():
+        errors.extend(run_node_check(app_path.read_text(encoding="utf-8"), "assets/app.js"))
 
     manifest_path = ROOT / "manifest.webmanifest"
     if manifest_path.exists():
