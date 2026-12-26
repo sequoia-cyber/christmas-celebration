@@ -27,7 +27,10 @@ REQUIRED_FILES = [
     "assets/icon.svg",
     "assets/og.svg",
     "assets/styles.css",
+    "assets/features.css",
     "assets/app.js",
+    "assets/card.js",
+    "assets/fireworks.js",
 ]
 VOID_ELEMENTS = {
     "area", "base", "br", "col", "embed", "hr", "img", "input", "link",
@@ -103,6 +106,10 @@ def main() -> int:
         'id="wishForm"',
         'id="giftModal"',
         'id="soundBtn"',
+        'id="cardForm"',
+        'id="downloadCardPng"',
+        'id="fireworksBtn"',
+        'id="fireworksCanvas"',
     ]
     for term in required_html_terms:
         if term not in html:
@@ -132,6 +139,11 @@ def main() -> int:
     if app_path.exists():
         errors.extend(run_node_check(app_path.read_text(encoding="utf-8"), "assets/app.js"))
 
+    for script_name in ("assets/card.js", "assets/fireworks.js"):
+        script_path = ROOT / script_name
+        if script_path.exists():
+            errors.extend(run_node_check(script_path.read_text(encoding="utf-8"), script_name))
+
     manifest_path = ROOT / "manifest.webmanifest"
     if manifest_path.exists():
         try:
@@ -145,7 +157,7 @@ def main() -> int:
             print(f"- {error}")
         return 1
 
-    print("Site check passed: files, HTML structure, metadata, inline JS, service worker and manifest are valid.")
+    print("Site check passed: files, HTML structure, metadata, external JS, service worker and manifest are valid.")
     return 0
 
 
