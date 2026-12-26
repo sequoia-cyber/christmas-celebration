@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>NOËL · 一场属于雪与星光的圣诞庆典</title>
-  <meta name="description" content="NOËL 是一个零依赖、可交互的圣诞庆祝网站：雪夜、灯串、愿望墙、圣诞礼物与音乐盒，愿所有温柔的愿望都在今夜发光。" />
+  <meta name="description" content="NOËL 是一个零依赖、可交互的圣诞庆祝网站：雪夜、灯串、愿望墙、圣诞贺卡、互动烟花、圣诞礼物与音乐盒，愿所有温柔的愿望都在今夜发光。" />
   <meta name="author" content="NOËL Christmas Experience" />
   <meta name="keywords" content="Christmas, 圣诞节, 圣诞快乐, 圣诞愿望墙, Christmas website, NOËL" />
   <meta name="color-scheme" content="dark" />
@@ -15,12 +15,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sequoia-cyber.github.io/christmas-celebration/" />
   <meta property="og:title" content="NOËL · 一场属于雪与星光的圣诞庆典" />
-  <meta property="og:description" content="进入雪夜、点亮灯串、写下愿望，拆开一份圣诞惊喜。" />
+  <meta property="og:description" content="进入雪夜、点亮灯串、制作圣诞贺卡、放一朵烟花，再拆开一份圣诞惊喜。" />
   <meta property="og:image" content="https://sequoia-cyber.github.io/christmas-celebration/assets/og.svg" />
   <meta property="og:image:type" content="image/svg+xml" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="NOËL · 圣诞庆典" />
-  <meta name="twitter:description" content="雪夜、灯串、愿望墙和三份圣诞礼物，欢迎进入 NOËL。" />
+  <meta name="twitter:description" content="雪夜、灯串、圣诞贺卡、互动烟花、愿望墙和三份圣诞礼物，欢迎进入 NOËL。" />
   <meta name="twitter:image" content="https://sequoia-cyber.github.io/christmas-celebration/assets/og.svg" />
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -34,12 +34,13 @@
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "NOËL Christmas Celebration",
-      "description": "An interactive Christmas celebration website with snow, lights, wishes, gifts and a music box.",
+      "description": "An interactive Christmas celebration website with snow, lights, greeting cards, fireworks, wishes, gifts and a music box.",
       "url": "https://sequoia-cyber.github.io/christmas-celebration/",
       "inLanguage": "zh-CN"
     }
   </script>
   <link rel="stylesheet" href="./assets/styles.css" />
+  <link rel="stylesheet" href="./assets/features.css" />
 <noscript><style>.preloader{display:none!important}body{overflow:auto!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="is-loading">
@@ -48,6 +49,7 @@
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
   <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
   <div class="preloader" id="preloader" aria-hidden="true">
@@ -67,6 +69,7 @@
     <nav class="nav" id="nav" aria-label="主导航">
       <a href="#ritual">点亮仪式</a>
       <a href="#wishes">愿望墙</a>
+      <a href="#card">圣诞贺卡</a>
       <a href="#gifts">圣诞礼物</a>
     </nav>
     <div class="header__actions">
@@ -98,7 +101,12 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>
           </a>
           <a class="btn btn--ghost" href="#wishes">写下我的愿望</a>
+          <button class="btn btn--ghost fireworks-trigger" id="fireworksBtn" type="button" aria-describedby="fireworksHint">
+            放一朵烟花
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/><circle cx="12" cy="12" r="2.2"/></svg>
+          </button>
         </div>
+        <p class="fireworks-hint" id="fireworksHint">也可以点击首屏夜空，释放一朵只属于你的烟花。</p>
         <div class="hero__meta reveal in" data-delay="3">
           <div><b>25 DEC</b><span>CHRISTMAS DAY</span></div>
           <div><b>365</b><span>天的期待</span></div>
@@ -134,12 +142,10 @@
               <circle class="bulb" style="color:#ffd76a;--d:.4s" cx="190" cy="314" r="5" fill="#ffd76a"/>
               <circle class="bulb" style="color:#ff7a6b;--d:1.5s" cx="260" cy="300" r="5" fill="#ff7a6b"/>
               <circle class="bulb" style="color:#fff0a8;--d:.9s" cx="330" cy="314" r="5" fill="#fff0a8"/>
-              <circle class="bulb" style="color:#ffd76a;--d:1.8s" cx="150" cy="414" r="5" fill="#ffd76a"/>
+              <circle class="bulb" style="color:#ffd76a;--d:.1s" cx="150" cy="414" r="5" fill="#ffd76a"/>
               <circle class="bulb" style="color:#ff7a6b;--d:.25s" cx="220" cy="390" r="5" fill="#ff7a6b"/>
               <circle class="bulb" style="color:#fff0a8;--d:1.1s" cx="300" cy="390" r="5" fill="#fff0a8"/>
               <circle class="bulb" style="color:#ffd76a;--d:1.6s" cx="370" cy="414" r="5" fill="#ffd76a"/>
-              <circle class="bulb" style="color:#ff7a6b;--d:.6s" cx="202" cy="462" r="5" fill="#ff7a6b"/>
-              <circle class="bulb" style="color:#fff0a8;--d:1.35s" cx="318" cy="462" r="5" fill="#fff0a8"/>
             </g>
             <g>
               <circle class="ornament" style="--d:.2s" cx="260" cy="174" r="12" fill="url(#redBall)"/>
@@ -210,7 +216,7 @@
                   <circle class="bulb" style="color:#ffd76a;--d:.4s" cx="190" cy="314" r="5" fill="#ffd76a"/>
                   <circle class="bulb" style="color:#ff7a6b;--d:1.5s" cx="260" cy="300" r="5" fill="#ff7a6b"/>
                   <circle class="bulb" style="color:#fff0a8;--d:.9s" cx="330" cy="314" r="5" fill="#fff0a8"/>
-                  <circle class="bulb" style="color:#ffd76a;--d:1.8s" cx="150" cy="414" r="5" fill="#ffd76a"/>
+                  <circle class="bulb" style="color:#ffd76a;--d:.1s" cx="150" cy="414" r="5" fill="#ffd76a"/>
                   <circle class="bulb" style="color:#ff7a6b;--d:.25s" cx="220" cy="390" r="5" fill="#ff7a6b"/>
                   <circle class="bulb" style="color:#fff0a8;--d:1.1s" cx="300" cy="390" r="5" fill="#fff0a8"/>
                   <circle class="bulb" style="color:#ffd76a;--d:1.6s" cx="370" cy="414" r="5" fill="#ffd76a"/>
@@ -308,6 +314,97 @@
       </div>
     </section>
 
+    <section id="card" class="card-section" aria-labelledby="cardTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Christmas Card Studio</p>
+            <h2 id="cardTitle">把祝福做成一张<br /><em>会发光的圣诞贺卡。</em></h2>
+          </div>
+          <p>填写称呼和祝福，选择喜欢的模板，实时预览后复制文案、分享链接或下载高清 PNG。所有内容只在你的浏览器中处理。</p>
+        </div>
+
+        <div class="card-studio reveal">
+          <form class="card-form" id="cardForm">
+            <div class="field">
+              <label for="cardTo">收件人称呼</label>
+              <input id="cardTo" name="cardTo" type="text" maxlength="40" placeholder="例如：亲爱的小林" autocomplete="off" />
+            </div>
+
+            <div class="field">
+              <label for="cardFrom">你的落款（可选）</label>
+              <input id="cardFrom" name="cardFrom" type="text" maxlength="40" placeholder="例如：想念你的阿野" autocomplete="off" />
+            </div>
+
+            <div class="field">
+              <label for="cardMessage">祝福文案</label>
+              <textarea id="cardMessage" name="cardMessage" maxlength="280" placeholder="写下今年最想送给对方的一句话……"></textarea>
+            </div>
+
+            <fieldset class="template-group">
+              <legend>选择贺卡模板</legend>
+              <div class="template-grid">
+                <label class="template-option is-active">
+                  <input type="radio" name="cardTemplate" value="midnight" checked />
+                  <span class="template-option__body">
+                    <span class="template-option__swatch template-option__swatch--midnight" aria-hidden="true"></span>
+                    <span class="template-option__name">雪夜鎏金</span>
+                  </span>
+                </label>
+                <label class="template-option">
+                  <input type="radio" name="cardTemplate" value="pine" />
+                  <span class="template-option__body">
+                    <span class="template-option__swatch template-option__swatch--pine" aria-hidden="true"></span>
+                    <span class="template-option__name">松林暖灯</span>
+                  </span>
+                </label>
+                <label class="template-option">
+                  <input type="radio" name="cardTemplate" value="holly" />
+                  <span class="template-option__body">
+                    <span class="template-option__swatch template-option__swatch--holly" aria-hidden="true"></span>
+                    <span class="template-option__name">极简冬青</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="card-actions">
+              <button class="btn btn--primary" id="copyCardText" type="button">复制祝福文案</button>
+              <button class="btn btn--ghost" id="copyCardUrl" type="button">复制分享链接</button>
+              <button class="btn btn--ghost" id="downloadCardPng" type="button">下载 PNG</button>
+            </div>
+
+            <div class="card-share-url">
+              <code id="cardShareUrl">填写内容后会生成可分享的 URL 参数。</code>
+            </div>
+          </form>
+
+          <div class="card-preview-panel">
+            <h3>实时预览</h3>
+            <p class="card-preview-panel__intro">贺卡会随输入同步更新；分享链接只携带文字参数，不会上传到任何服务器。</p>
+            <div class="card-preview-stage">
+              <article class="xmas-card xmas-card--midnight" id="cardPreview" aria-label="圣诞贺卡实时预览">
+                <div class="xmas-card__snow" aria-hidden="true"></div>
+                <div>
+                  <p class="xmas-card__eyebrow">A Christmas Wish</p>
+                  <h4 class="xmas-card__title">圣诞快乐</h4>
+                </div>
+                <div>
+                  <p class="xmas-card__recipient" id="cardRecipient">致 亲爱的你</p>
+                  <p class="xmas-card__message" id="cardMessagePreview"></p>
+                </div>
+                <div class="xmas-card__footer">
+                  <p class="xmas-card__sender" id="cardSender"></p>
+                  <p class="xmas-card__date">12.25</p>
+                </div>
+              </article>
+            </div>
+            <p class="card-preview-note">PNG 按 1200×1500 高清尺寸导出，适合发送给朋友或保存到相册。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="gifts" aria-labelledby="giftsTitle">
       <div class="container">
         <div class="section-head reveal">
@@ -382,6 +479,8 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./assets/fireworks.js" defer></script>
+  <script src="./assets/card.js" defer></script>
   <script src="./assets/app.js" defer></script>
 </body>
 </html>
