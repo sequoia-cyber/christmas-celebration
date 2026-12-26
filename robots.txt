@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sequoia-cyber.github.io/christmas-celebration/sitemap.xml

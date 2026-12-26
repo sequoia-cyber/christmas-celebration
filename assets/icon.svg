@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NOËL Christmas tree icon">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="42%" r="58%">
+      <stop offset="0" stop-color="#f6c96a" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#f6c96a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pineA" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#4ca879"/>
+      <stop offset="1" stop-color="#17533e"/>
+    </linearGradient>
+    <linearGradient id="pineB" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#3f966d"/>
+      <stop offset="1" stop-color="#103f31"/>
+    </linearGradient>
+    <linearGradient id="pineC" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#358561"/>
+      <stop offset="1" stop-color="#0b3027"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#07110f"/>
+  <circle cx="256" cy="220" r="190" fill="url(#glow)"/>
+  <path d="M256 52l13.5 28 30.9 4.5-22.2 21.6 5.2 30.8L256 122.3l-27.4 14.6 5.2-30.8-22.2-21.6 30.9-4.5z" fill="#ffe9a8"/>
+  <path d="M256 132L166 270h180z" fill="url(#pineA)"/>
+  <path d="M256 202L132 372h248z" fill="url(#pineB)"/>
+  <path d="M256 286L92 452h328z" fill="url(#pineC)"/>
+  <rect x="238" y="430" width="36" height="48" rx="9" fill="#8a5a34"/>
+  <circle cx="256" cy="214" r="10" fill="#d94b4b"/>
+  <circle cx="218" cy="286" r="11" fill="#f6c96a"/>
+  <circle cx="294" cy="286" r="11" fill="#d94b4b"/>
+  <circle cx="188" cy="366" r="12" fill="#f6c96a"/>
+  <circle cx="256" cy="360" r="13" fill="#d94b4b"/>
+  <circle cx="324" cy="366" r="12" fill="#f6c96a"/>
+  <circle cx="150" cy="438" r="12" fill="#d94b4b"/>
+  <circle cx="224" cy="430" r="11" fill="#f6c96a"/>
+  <circle cx="288" cy="430" r="11" fill="#d94b4b"/>
+  <circle cx="362" cy="438" r="12" fill="#f6c96a"/>
+</svg>

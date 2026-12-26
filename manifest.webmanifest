@@ -1,0 +1,18 @@
+{
+  "name": "NOËL Christmas Celebration",
+  "short_name": "NOËL",
+  "description": "An interactive Christmas celebration website with snow, lights, wishes, gifts and a music box.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07110f",
+  "theme_color": "#07110f",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
