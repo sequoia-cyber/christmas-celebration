@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>NOËL · 一场属于雪与星光的圣诞庆典</title>
+  <meta name="description" content="NOËL 是一个零依赖、可交互的圣诞庆祝网站：雪夜、灯串、愿望墙、圣诞礼物与音乐盒，愿所有温柔的愿望都在今夜发光。" />
+  <meta name="author" content="NOËL Christmas Experience" />
+  <meta name="keywords" content="Christmas, 圣诞节, 圣诞快乐, 圣诞愿望墙, Christmas website, NOËL" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#07110f" />
+  <link rel="canonical" href="https://sequoia-cyber.github.io/christmas-celebration/" />
+  <meta property="og:site_name" content="NOËL Christmas Celebration" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sequoia-cyber.github.io/christmas-celebration/" />
+  <meta property="og:title" content="NOËL · 一场属于雪与星光的圣诞庆典" />
+  <meta property="og:description" content="进入雪夜、点亮灯串、写下愿望，拆开一份圣诞惊喜。" />
+  <meta property="og:image" content="https://sequoia-cyber.github.io/christmas-celebration/assets/og.svg" />
+  <meta property="og:image:type" content="image/svg+xml" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NOËL · 圣诞庆典" />
+  <meta name="twitter:description" content="雪夜、灯串、愿望墙和三份圣诞礼物，欢迎进入 NOËL。" />
+  <meta name="twitter:image" content="https://sequoia-cyber.github.io/christmas-celebration/assets/og.svg" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./assets/icon.svg" />
+  <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin />
+  <link rel="preload" as="style" href="https://miaoda.feishu.cn/fonts/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700;1,900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" />
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700;1,900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700;1,900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" /></noscript>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "NOËL Christmas Celebration",
+      "description": "An interactive Christmas celebration website with snow, lights, wishes, gifts and a music box.",
+      "url": "https://sequoia-cyber.github.io/christmas-celebration/",
+      "inLanguage": "zh-CN"
+    }
+  </script>
+  <link rel="stylesheet" href="./assets/styles.css" />
+<noscript><style>.preloader{display:none!important}body{overflow:auto!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#top">跳到主要内容</a>
+  <div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__mark">
+      <div class="preloader__word">NOËL</div>
+      <div class="preloader__line"></div>
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <a class="brand" href="#top" aria-label="NOËL 首页">
+      <svg class="brand__star" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 4l5.2 18.1L55 27l-14 11.4 4.4 18.2L32 46.2 18.6 56.6 23 38.4 9 27l17.8-4.9L32 4z" fill="currentColor"/>
+      </svg>
+      NOËL
+    </a>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="#ritual">点亮仪式</a>
+      <a href="#wishes">愿望墙</a>
+      <a href="#gifts">圣诞礼物</a>
+    </nav>
+    <div class="header__actions">
+      <button class="icon-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="播放圣诞音乐盒" title="播放圣诞音乐盒">
+        <svg id="soundOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/><path d="M18.2 5.8a9 9 0 010 12.4"/></svg>
+        <svg id="soundOffIcon" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6"/><path d="M16 9l6 6"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="打开导航">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero__copy">
+        <p class="eyebrow reveal in">A Season Of Light · 圣诞季</p>
+        <h1 id="heroTitle">
+          <span class="line"><span>Merry</span></span>
+          <span class="line"><span><em>Christmas</em></span></span>
+        </h1>
+        <p class="hero__lead reveal in" data-delay="1">
+          雪落在松枝上，灯串把夜晚染成金色。把今年的遗憾折成纸船，让它顺着星光漂走；
+          再写下一个<strong>温柔的愿望</strong>，拆开一份只属于你的圣诞惊喜。
+        </p>
+        <div class="hero__cta reveal in" data-delay="2">
+          <a class="btn btn--primary" href="#gifts">
+            拆开圣诞礼物
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#wishes">写下我的愿望</a>
+        </div>
+        <div class="hero__meta reveal in" data-delay="3">
+          <div><b>25 DEC</b><span>CHRISTMAS DAY</span></div>
+          <div><b>365</b><span>天的期待</span></div>
+          <div><b>∞</b><span>份温柔</span></div>
+        </div>
+      </div>
+
+      <div class="hero__visual reveal in" data-delay="2" aria-hidden="true">
+        <div class="tree-halo"></div>
+        <div class="tree-scene is-lit" id="heroTree">
+          <svg class="tree-svg" viewBox="0 0 520 620" role="img" aria-label="挂满金色灯串和红色装饰的圣诞树">
+            <defs>
+              <linearGradient id="pine1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4ca879"/><stop offset="1" stop-color="#17533e"/></linearGradient>
+              <linearGradient id="pine2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3f966d"/><stop offset="1" stop-color="#103f31"/></linearGradient>
+              <linearGradient id="pine3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#358561"/><stop offset="1" stop-color="#0b3027"/></linearGradient>
+              <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8a5a34"/><stop offset="1" stop-color="#4d2d19"/></linearGradient>
+              <radialGradient id="redBall" cx="35%" cy="28%"><stop stop-color="#ff9b8e"/><stop offset=".45" stop-color="#d94b4b"/><stop offset="1" stop-color="#7d1f28"/></radialGradient>
+              <radialGradient id="goldBall" cx="35%" cy="28%"><stop stop-color="#fff3bd"/><stop offset=".48" stop-color="#f6c96a"/><stop offset="1" stop-color="#a96b22"/></radialGradient>
+              <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <ellipse cx="260" cy="568" rx="178" ry="28" fill="rgba(0,0,0,.34)"/>
+            <rect x="238" y="486" width="44" height="76" rx="12" fill="url(#trunk)"/>
+            <path class="tree-layer" d="M260 92C235 145 185 210 145 270h230c-40-60-90-125-115-178z" fill="url(#pine1)"/>
+            <path class="tree-layer" d="M260 170c-35 65-90 135-148 204h296c-58-69-113-139-148-204z" fill="url(#pine2)"/>
+            <path class="tree-layer" d="M260 260c-40 75-110 160-178 238h356c-68-78-138-163-178-238z" fill="url(#pine3)"/>
+            <path d="M151 267c40-17 68-5 109-19 41 14 69 2 109 19" stroke="rgba(255,255,255,.72)" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <path d="M119 371c55-20 91-5 141-22 50 17 86 2 141 22" stroke="rgba(255,255,255,.62)" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <path d="M88 494c67-25 112-6 172-27 60 21 105 2 172 27" stroke="rgba(255,255,255,.52)" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <g filter="url(#softGlow)">
+              <circle class="bulb" style="color:#ffd76a;--d:.1s" cx="260" cy="142" r="5" fill="#ffd76a"/>
+              <circle class="bulb" style="color:#ff7a6b;--d:.7s" cx="224" cy="218" r="5" fill="#ff7a6b"/>
+              <circle class="bulb" style="color:#fff0a8;--d:1.2s" cx="298" cy="218" r="5" fill="#fff0a8"/>
+              <circle class="bulb" style="color:#ffd76a;--d:.4s" cx="190" cy="314" r="5" fill="#ffd76a"/>
+              <circle class="bulb" style="color:#ff7a6b;--d:1.5s" cx="260" cy="300" r="5" fill="#ff7a6b"/>
+              <circle class="bulb" style="color:#fff0a8;--d:.9s" cx="330" cy="314" r="5" fill="#fff0a8"/>
+              <circle class="bulb" style="color:#ffd76a;--d:1.8s" cx="150" cy="414" r="5" fill="#ffd76a"/>
+              <circle class="bulb" style="color:#ff7a6b;--d:.25s" cx="220" cy="390" r="5" fill="#ff7a6b"/>
+              <circle class="bulb" style="color:#fff0a8;--d:1.1s" cx="300" cy="390" r="5" fill="#fff0a8"/>
+              <circle class="bulb" style="color:#ffd76a;--d:1.6s" cx="370" cy="414" r="5" fill="#ffd76a"/>
+              <circle class="bulb" style="color:#ff7a6b;--d:.6s" cx="202" cy="462" r="5" fill="#ff7a6b"/>
+              <circle class="bulb" style="color:#fff0a8;--d:1.35s" cx="318" cy="462" r="5" fill="#fff0a8"/>
+            </g>
+            <g>
+              <circle class="ornament" style="--d:.2s" cx="260" cy="174" r="12" fill="url(#redBall)"/>
+              <circle class="ornament" style="--d:1.1s" cx="226" cy="260" r="13" fill="url(#goldBall)"/>
+              <circle class="ornament" style="--d:.7s" cx="294" cy="260" r="13" fill="url(#redBall)"/>
+              <circle class="ornament" style="--d:1.5s" cx="190" cy="350" r="14" fill="url(#goldBall)"/>
+              <circle class="ornament" style="--d:.4s" cx="260" cy="356" r="15" fill="url(#redBall)"/>
+              <circle class="ornament" style="--d:1.8s" cx="330" cy="350" r="14" fill="url(#goldBall)"/>
+              <circle class="ornament" style="--d:.9s" cx="150" cy="452" r="15" fill="url(#redBall)"/>
+              <circle class="ornament" style="--d:1.3s" cx="222" cy="448" r="14" fill="url(#goldBall)"/>
+              <circle class="ornament" style="--d:.55s" cx="300" cy="448" r="14" fill="url(#redBall)"/>
+              <circle class="ornament" style="--d:1.7s" cx="370" cy="452" r="15" fill="url(#goldBall)"/>
+            </g>
+            <path class="tree-star" d="M260 22l8.8 18.2 20 2.9-14.5 14.1 3.4 20-17.7-9.4-17.7 9.4 3.4-20L231.2 43l20-2.9z" fill="#ffe9a8"/>
+          </svg>
+          <div class="ground-glow"></div>
+          <div class="mini-gift mini-gift--1"></div>
+          <div class="mini-gift mini-gift--2"></div>
+          <div class="mini-gift mini-gift--3"></div>
+        </div>
+      </div>
+      <div class="scroll-hint" aria-hidden="true">
+        <span class="scroll-hint__mouse"></span>
+        SCROLL
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span><i>✦</i> Merry Christmas</span><span><i>❄</i> 圣诞快乐</span><span><i>✦</i> Peace &amp; Joy</span><span><i>🎁</i> 拆开惊喜</span><span><i>❄</i> 愿你被温柔包围</span>
+        <span><i>✦</i> Merry Christmas</span><span><i>❄</i> 圣诞快乐</span><span><i>✦</i> Peace &amp; Joy</span><span><i>🎁</i> 拆开惊喜</span><span><i>❄</i> 愿你被温柔包围</span>
+      </div>
+    </div>
+
+    <section id="ritual" aria-labelledby="ritualTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">The Little Ritual</p>
+            <h2 id="ritualTitle">点亮一棵树，<br /><em>也点亮一整年的期待。</em></h2>
+          </div>
+          <p>圣诞的仪式感不必宏大。挂上一颗球、写下一句祝福、给远方的人发一条消息，这些微小的动作都会变成雪夜里的光。</p>
+        </div>
+
+        <div class="ritual-grid">
+          <article class="panel tree-card reveal" data-delay="1">
+            <div class="tree-scene" id="ritualTree" aria-hidden="true">
+              <svg class="tree-svg" viewBox="0 0 520 620" role="img" aria-label="可点亮灯串的圣诞树">
+                <defs>
+                  <linearGradient id="rpine1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4ca879"/><stop offset="1" stop-color="#17533e"/></linearGradient>
+                  <linearGradient id="rpine2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3f966d"/><stop offset="1" stop-color="#103f31"/></linearGradient>
+                  <linearGradient id="rpine3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#358561"/><stop offset="1" stop-color="#0b3027"/></linearGradient>
+                  <linearGradient id="rtrunk" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8a5a34"/><stop offset="1" stop-color="#4d2d19"/></linearGradient>
+                  <radialGradient id="rred" cx="35%" cy="28%"><stop stop-color="#ff9b8e"/><stop offset=".45" stop-color="#d94b4b"/><stop offset="1" stop-color="#7d1f28"/></radialGradient>
+                  <radialGradient id="rgold" cx="35%" cy="28%"><stop stop-color="#fff3bd"/><stop offset=".48" stop-color="#f6c96a"/><stop offset="1" stop-color="#a96b22"/></radialGradient>
+                </defs>
+                <ellipse cx="260" cy="568" rx="178" ry="28" fill="rgba(0,0,0,.34)"/>
+                <rect x="238" y="486" width="44" height="76" rx="12" fill="url(#rtrunk)"/>
+                <path d="M260 92C235 145 185 210 145 270h230c-40-60-90-125-115-178z" fill="url(#rpine1)"/>
+                <path d="M260 170c-35 65-90 135-148 204h296c-58-69-113-139-148-204z" fill="url(#rpine2)"/>
+                <path d="M260 260c-40 75-110 160-178 238h356c-68-78-138-163-178-238z" fill="url(#rpine3)"/>
+                <path d="M151 267c40-17 68-5 109-19 41 14 69 2 109 19" stroke="rgba(255,255,255,.72)" stroke-width="9" stroke-linecap="round" fill="none"/>
+                <path d="M119 371c55-20 91-5 141-22 50 17 86 2 141 22" stroke="rgba(255,255,255,.62)" stroke-width="10" stroke-linecap="round" fill="none"/>
+                <g>
+                  <circle class="bulb" style="color:#ffd76a;--d:.1s" cx="260" cy="142" r="5" fill="#ffd76a"/>
+                  <circle class="bulb" style="color:#ff7a6b;--d:.7s" cx="224" cy="218" r="5" fill="#ff7a6b"/>
+                  <circle class="bulb" style="color:#fff0a8;--d:1.2s" cx="298" cy="218" r="5" fill="#fff0a8"/>
+                  <circle class="bulb" style="color:#ffd76a;--d:.4s" cx="190" cy="314" r="5" fill="#ffd76a"/>
+                  <circle class="bulb" style="color:#ff7a6b;--d:1.5s" cx="260" cy="300" r="5" fill="#ff7a6b"/>
+                  <circle class="bulb" style="color:#fff0a8;--d:.9s" cx="330" cy="314" r="5" fill="#fff0a8"/>
+                  <circle class="bulb" style="color:#ffd76a;--d:1.8s" cx="150" cy="414" r="5" fill="#ffd76a"/>
+                  <circle class="bulb" style="color:#ff7a6b;--d:.25s" cx="220" cy="390" r="5" fill="#ff7a6b"/>
+                  <circle class="bulb" style="color:#fff0a8;--d:1.1s" cx="300" cy="390" r="5" fill="#fff0a8"/>
+                  <circle class="bulb" style="color:#ffd76a;--d:1.6s" cx="370" cy="414" r="5" fill="#ffd76a"/>
+                </g>
+                <g>
+                  <circle class="ornament" style="--d:.2s" cx="260" cy="174" r="12" fill="url(#rred)"/>
+                  <circle class="ornament" style="--d:1.1s" cx="226" cy="260" r="13" fill="url(#rgold)"/>
+                  <circle class="ornament" style="--d:.7s" cx="294" cy="260" r="13" fill="url(#rred)"/>
+                  <circle class="ornament" style="--d:1.5s" cx="190" cy="350" r="14" fill="url(#rgold)"/>
+                  <circle class="ornament" style="--d:.4s" cx="260" cy="356" r="15" fill="url(#rred)"/>
+                  <circle class="ornament" style="--d:1.8s" cx="330" cy="350" r="14" fill="url(#rgold)"/>
+                  <circle class="ornament" style="--d:.9s" cx="150" cy="452" r="15" fill="url(#rred)"/>
+                  <circle class="ornament" style="--d:1.3s" cx="222" cy="448" r="14" fill="url(#rgold)"/>
+                  <circle class="ornament" style="--d:.55s" cx="300" cy="448" r="14" fill="url(#rred)"/>
+                  <circle class="ornament" style="--d:1.7s" cx="370" cy="452" r="15" fill="url(#rgold)"/>
+                </g>
+                <path class="tree-star" d="M260 22l8.8 18.2 20 2.9-14.5 14.1 3.4 20-17.7-9.4-17.7 9.4 3.4-20L231.2 43l20-2.9z" fill="#ffe9a8"/>
+              </svg>
+            </div>
+            <p class="tree-card__caption">点击右侧按钮，让灯串亮起来</p>
+          </article>
+
+          <article class="panel reveal" data-delay="2">
+            <div class="panel__inner">
+              <p class="eyebrow">Christmas Checklist</p>
+              <h3>把圣诞安排成你喜欢的样子</h3>
+              <p>勾选今天完成的小事。进度会保存在这台设备上，下次回来时，温暖仍在。</p>
+
+              <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="checkProgress"></div></div>
+              <div class="progress-label"><span id="checkCount">0 / 4</span><span id="checkPercent">0%</span></div>
+
+              <div class="check-list" id="checkList">
+                <label class="check-item">
+                  <input type="checkbox" data-check="lights" />
+                  <span>点亮圣诞树的灯串</span><small>01</small>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" data-check="letter" />
+                  <span>给一个人写一句圣诞祝福</span><small>02</small>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" data-check="cookies" />
+                  <span>准备一份姜饼、热可可或小礼物</span><small>03</small>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" data-check="rest" />
+                  <span>允许自己慢下来，好好休息一晚</span><small>04</small>
+                </label>
+              </div>
+
+              <div class="ritual-actions">
+                <button class="btn btn--primary" id="lightBtn" type="button" aria-pressed="true">
+                  <span id="lightBtnText">熄灭灯串</span>
+                </button>
+                <a class="btn btn--ghost" href="#wishes">去写愿望墙</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="wishes" class="wishes-section" aria-labelledby="wishesTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Wishing Wall</p>
+            <h2 id="wishesTitle">把愿望贴在<br /><em>圣诞树下。</em></h2>
+          </div>
+          <p>写下名字和心愿，它会变成一张发光的圣诞便签。所有内容只保存在你的浏览器里，不会上传到服务器。</p>
+        </div>
+
+        <form class="wish-form reveal" id="wishForm">
+          <div class="field">
+            <label for="wishName">你的名字</label>
+            <input id="wishName" name="name" maxlength="18" placeholder="例如：小林" autocomplete="nickname" />
+          </div>
+          <div class="field">
+            <label for="wishTag">愿望类型</label>
+            <select id="wishTag" name="tag">
+              <option value="平安">平安喜乐</option>
+              <option value="热爱">热爱不散</option>
+              <option value="重逢">早日重逢</option>
+              <option value="好运">好运降临</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="wishText">圣诞心愿</label>
+            <textarea id="wishText" name="wish" maxlength="120" placeholder="愿新的一年，我和我爱的人都被温柔以待……" required></textarea>
+          </div>
+          <button class="btn btn--primary" type="submit">贴上愿望</button>
+        </form>
+
+        <div class="wish-wall" id="wishWall" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="gifts" aria-labelledby="giftsTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">A Gift For You</p>
+            <h2 id="giftsTitle">三份礼物，<br /><em>给正在阅读的你。</em></h2>
+          </div>
+          <p>不必等待别人赠送。今天，你也可以亲手拆开一份来自雪夜的祝福。点击任意礼盒，看看里面藏着什么。</p>
+        </div>
+
+        <div class="gifts-grid">
+          <article class="gift-card reveal" data-gift="0" style="--gift-a:#c84548;--gift-b:#7e2028">
+            <span class="gift-card__box" aria-hidden="true"><span class="gift-card__lid"></span></span>
+            <h3>给勇敢的你</h3>
+            <p>这一年也许有过迟疑，但你仍然走到了这里。</p>
+            <button class="gift-card__open" type="button" aria-label="拆开给勇敢的你的礼物">
+              拆开礼物
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </article>
+          <article class="gift-card reveal" data-delay="1" data-gift="1" style="--gift-a:#2f9b75;--gift-b:#114838">
+            <span class="gift-card__box" aria-hidden="true"><span class="gift-card__lid"></span></span>
+            <h3>给温柔的你</h3>
+            <p>你照顾过许多人的情绪，也请记得照顾自己。</p>
+            <button class="gift-card__open" type="button" aria-label="拆开给温柔的你的礼物">
+              拆开礼物
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </article>
+          <article class="gift-card reveal" data-delay="2" data-gift="2" style="--gift-a:#d3a144;--gift-b:#7d541d">
+            <span class="gift-card__box" aria-hidden="true"><span class="gift-card__lid"></span></span>
+            <h3>给期待明天的你</h3>
+            <p>雪会融化，灯串会熄灭，但新的故事正在路上。</p>
+            <button class="gift-card__open" type="button" aria-label="拆开给期待明天的你的礼物">
+              拆开礼物
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <h2>愿你今夜有雪，也有光。</h2>
+        <p>NOËL · A small Christmas celebration crafted with HTML, CSS and JavaScript.</p>
+      </div>
+      <div class="footer__links">
+        <a href="https://github.com/sequoia-cyber/christmas-celebration" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 015.8 0C18.3 4.6 19.3 4.9 19.3 4.9c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+          GitHub 源码
+        </a>
+        <a href="#top">回到雪夜顶部 ↑</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year">2026</span> NOËL Christmas Experience</span>
+      <span>Made with snow, code &amp; a little magic.</span>
+    </div>
+  </footer>
+
+  <div class="modal" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalMessage" hidden>
+    <div class="modal__card">
+      <button class="modal__close" id="modalClose" type="button" aria-label="关闭礼物">×</button>
+      <p class="modal__eyebrow">A MESSAGE INSIDE</p>
+      <h3 class="modal__title" id="modalTitle">圣诞快乐</h3>
+      <p class="modal__message" id="modalMessage"></p>
+      <button class="btn btn--primary" id="modalConfirm" type="button">收下这份祝福</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./assets/app.js" defer></script>
+</body>
+</html>
